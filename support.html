@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддержка - AI Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Righteous&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AI Academy</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="support.html" class="active">Поддержка</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="support">
+        <div class="container">
+            <h1>Чат с поддержкой</h1>
+            <p class="subtitle">Мы всегда готовы помочь вам</p>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message support-message">
+                        <div class="message-avatar">👨‍💼</div>
+                        <div class="message-content">
+                            <div class="message-author">Поддержка AI Academy</div>
+                            <div class="message-text">Здравствуйте! Чем мы можем вам помочь?</div>
+                            <div class="message-time">Сейчас</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Введите ваше сообщение...">
+                    <button id="sendButton" class="btn-send">Отправить</button>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2>Часто задаваемые вопросы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>Как начать обучение?</h3>
+                        <p>Перейдите в раздел "Каталог", выберите интересующий курс и нажмите "Начать курс".</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Нужны ли предварительные знания?</h3>
+                        <p>Большинство наших курсов рассчитаны на начинающих. Для продвинутых курсов указаны требования.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Как долго доступны курсы?</h3>
+                        <p>После покупки курс доступен без ограничений по времени.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Academy. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="chat.js"></script>
+    <script src="transitions.js"></script>
+</body>
+
+</html>

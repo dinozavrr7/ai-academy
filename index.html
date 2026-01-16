@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academy - Обучение работе с нейросетями</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AI Academy</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="support.html">Поддержка</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <canvas id="webCanvas"></canvas>
+        <div class="container">
+            <h1>Освойте нейросети вместе с нами</h1>
+            <p>Научитесь использовать искусственный интеллект для творчества, программирования и решения повседневных задач</p>
+            <a href="catalog.html" class="btn-primary">Начать обучение</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-image">
+                        <img src="photo/paint.png" alt="Творчество с ИИ">
+                    </div>
+                    <h3>Творчество с ИИ</h3>
+                    <p>Создавайте уникальные изображения с помощью нейросетей</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-image">
+                        <img src="photo/code.png" alt="Программирование">
+                    </div>
+                    <h3>Программирование</h3>
+                    <p>Пишите код быстрее с помощью AI-ассистентов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-image">
+                        <img src="photo/practic.png" alt="Практические курсы">
+                    </div>
+                    <h3>Практические курсы</h3>
+                    <p>Реальные примеры и пошаговые инструкции</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Academy. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Паутинка с точками и линиями
+        const canvas = document.getElementById('webCanvas');
+        const ctx = canvas.getContext('2d');
+        const hero = document.querySelector('.hero');
+        
+        // Устанавливаем размер canvas
+        function resizeCanvas() {
+            canvas.width = hero.offsetWidth;
+            canvas.height = hero.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Массив точек
+        const particles = [];
+        const particleCount = 80;
+        const maxDistance = 150;
+        
+        // Позиция курсора
+        const mouse = {
+            x: null,
+            y: null
+        };
+        
+        // Класс частицы
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = 2;
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            
+            draw() {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        // Создаем частицы
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        // Отслеживание курсора
+        hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        
+        hero.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+        
+        // Рисуем линии между точками
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < maxDistance) {
+                        const opacity = 1 - (distance / maxDistance);
+                        ctx.strokeStyle = `rgba(0, 255, 0, ${opacity * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+                
+                // Соединяем с курсором
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < maxDistance * 1.5) {
+                        const opacity = 1 - (distance / (maxDistance * 1.5));
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.6})`;
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        
+        // Анимация
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            connectParticles();
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+    </script>
+    <script src="transitions.js"></script>
+</body>
+</html>
